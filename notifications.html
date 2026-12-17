@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}{% block content %}
+<section class="dashboard-page"><span class="eyebrow red-eyebrow">STAY IN THE LOOP</span><h1>Your <em>notifications</em></h1><p class="muted">Updates about bookings and events.</p><div class="notification-list">
+{% for n in notes %}<article class="notification"><span class="notification-icon">✦</span><div><p>{{ n.message }}</p><small>{{ n.created_at }}</small></div></article>{% else %}<div class="empty-state">You're all caught up. No notifications yet.</div>{% endfor %}
+</div></section>{% endblock %}

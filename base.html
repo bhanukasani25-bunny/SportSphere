@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SportX{% endblock %} | Sports. Tickets. Action.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span> SPORT<span class="brand-red">X</span></a>
+  <nav>
+    <a href="{{ url_for('index') }}">Explore</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('my_bookings') }}">My bookings</a>
+      <a href="{{ url_for('notifications') }}">Notifications</a>
+      {% if session.get('role') == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <span class="nav-user">Hi, {{ session.get('name','Fan').split(' ')[0] }}</span>
+      <a class="nav-cta" href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a><a class="nav-cta" href="{{ url_for('register') }}">Join SportX</a>
+    {% endif %}
+  </nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="brand"><span class="brand-mark">S</span> SPORT<span class="brand-red">X</span></div><p>Made for the love of the game.</p><small>© 2026 SportX. Demo project.</small></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

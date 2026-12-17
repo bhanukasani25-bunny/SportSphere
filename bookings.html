@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}My Bookings{% endblock %}{% block content %}
+<section class="dashboard-page"><span class="eyebrow red-eyebrow">YOUR SPORTX ACCOUNT</span><h1>My <em>bookings</em></h1><p class="muted">Your match-day plans, all in one place.</p>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Date & time</th><th>Venue</th><th>Tickets</th><th>Total</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td><strong>{{ b.title }}</strong><small>{{ b.sport }}</small></td><td>{{ b.event_date }}<small>{{ b.event_time }}</small></td><td>{{ b.venue }}</td><td>{{ b.quantity }}</td><td class="price">₹{{ "%.2f"|format(b.total) }}</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">No bookings yet. <a href="{{ url_for('index') }}">Explore events</a>.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Discover Events{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="live-dot"></span> THE GAME STARTS HERE</span>
+    <h1>Feel the game.<br><em>Live the moment.</em></h1>
+    <p>Find your next big match, grab your seat, and be part of the action. All your sports experiences in one place.</p>
+    <a class="btn btn-light" href="#events">Explore events <span>↘</span></a>
+    <div class="hero-proof"><div class="avatar-stack"><b>F</b><b>A</b><b>S</b></div><span><strong>Fans first.</strong><br>Every match, every moment.</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="ball">⚽</div><div class="art-tag tag-top">MATCH DAY <b>01</b></div>
+    <div class="art-tag tag-bottom"><span>●</span> YOUR FRONT ROW STARTS HERE</div>
+    <div class="art-number">SX</div>
+  </div>
+  <div class="hero-bottom"><span>01 / DISCOVER</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+<section class="section" id="events">
+  <div class="section-head"><div><span class="eyebrow red-eyebrow">YOUR NEXT EXPERIENCE</span><h2>Upcoming <em>events</em></h2></div><span class="muted">{{ events|length }} events to explore</span></div>
+  <div class="filter-row"><button class="filter active" data-filter="all">All sports</button><button class="filter" data-filter="football">Football</button><button class="filter" data-filter="badminton">Badminton</button><button class="filter" data-filter="basketball">Basketball</button></div>
+  <div class="event-grid">
+  {% for event in events %}
+    <article class="event-card" data-sport="{{ event.sport|lower }}">
+      <div class="event-visual visual-{{ loop.index0 % 3 }}"><span class="sport-pill">{{ event.sport }}</span><span class="visual-icon">{% if event.sport|lower == 'football' %}⚽{% elif event.sport|lower == 'badminton' %}🏸{% else %}🏀{% endif %}</span><span class="visual-index">SX / {{ "%02d"|format(loop.index) }}</span></div>
+      <div class="event-info">
+        <div class="event-date">{{ event.event_date }} <span>•</span> {{ event.event_time }}</div>
+        <h3>{{ event.title }}</h3><p class="venue">⌖ {{ event.venue }}</p>
+        <p class="event-desc">{{ event.description }}</p>
+        <div class="event-foot"><div><small>STARTING AT</small><strong>₹{{ "%.0f"|format(event.price) }}</strong></div>
+          {% if event.seats > 0 %}
+          <form method="post" action="{{ url_for('book', event_id=event.id) }}" class="book-form"><select name="quantity" aria-label="Ticket quantity">{% for n in range(1, [event.seats,10]|min + 1) %}<option value="{{ n }}">{{ n }} ticket{% if n>1 %}s{% endif %}</option>{% endfor %}</select><button class="btn btn-red" type="submit">Book now ↗</button></form>
+          {% else %}<span class="sold-out">Sold out</span>{% endif %}
+        </div>
+        <small class="seats">{{ event.seats }} seats available</small>
+      </div>
+    </article>
+  {% else %}<div class="empty-state">No events yet. Check back soon!</div>{% endfor %}
+  </div>
+</section>
+<section class="banner"><div><span class="eyebrow">FOR EVENT ORGANIZERS</span><h2>Make every event<br><em>run like a champion.</em></h2></div><p>One simple dashboard to publish events, manage bookings and keep fans in the loop.</p>{% if session.get('role') == 'admin' %}<a class="btn btn-light" href="{{ url_for('admin') }}">Open dashboard →</a>{% else %}<a class="btn btn-light" href="{{ url_for('login') }}">Organizer login →</a>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{ mode|title }}{% endblock %}
+{% block content %}<section class="auth-page"><div class="auth-decoration"><span class="eyebrow">WELCOME TO THE CROWD</span><h1>Your seat.<br><em>Your sport.</em><br>Your moment.</h1><p>Get closer to the action with SportX.</p><div class="auth-ball">⚽</div></div>
+<div class="auth-card"><span class="eyebrow red-eyebrow">SPORTX ACCOUNT</span><h2>{{ 'Create account' if mode=='register' else 'Welcome back' }}</h2><p class="muted">{{ 'Join the community and never miss a match.' if mode=='register' else 'Log in to manage your sports experience.' }}</p>
+<form method="post" class="stack-form">
+{% if mode=='register' %}<label>Full name<input name="name" placeholder="Your name" required></label>{% endif %}
+<label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+<label>Password<input type="password" name="password" placeholder="At least 6 characters" minlength="6" required></label>
+<button class="btn btn-red full" type="submit">{{ 'Create my account' if mode=='register' else 'Log in to SportX' }} →</button>
+</form><p class="auth-switch">{% if mode=='register' %}Already a member? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to SportX? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+</div></section>{% endblock %}
